@@ -1,0 +1,665 @@
+/* main.js
+   Shared JavaScript:
+   - Mobile menu toggle
+   - Smooth scrolling for in-page links
+   - Contact form validation & simulated submission (no backend)
+   - Small accessibility helpers
+*/
+document.addEventListener('DOMContentLoaded', function () {
+  // Mobile menu toggle
+  const hamburger = document.querySelector('.hamburger');
+  const mobileNav = document.querySelector('.mobile-nav');
+  const closeBtn = document.querySelector('.mobile-close');
+
+  if (hamburger && mobileNav) {
+    hamburger.addEventListener('click', () => mobileNav.classList.add('open'));
+  }
+  if (closeBtn && mobileNav) {
+    closeBtn.addEventListener('click', () => mobileNav.classList.remove('open'));
+  }
+  // Close mobile menu when clicking a link
+  mobileNav?.addEventListener('click', (e) => {
+    if (e.target.tagName === 'A') mobileNav.classList.remove('open');
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function (e) {
+      const href = this.getAttribute('href');
+      if (href.length > 1) {
+        e.preventDefault();
+        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    })
+  });
+
+  // Contact form handling
+  const contactForm = document.querySelector('#contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = contactForm.querySelector('input[name="name"]').value.trim();
+      const email = contactForm.querySelector('input[name="email"]').value.trim();
+      const message = contactForm.querySelector('textarea[name="message"]').value.trim();
+      const statusEl = document.querySelector('#contact-status');
+
+      // Basic validation
+      if (!name || !email || !message) {
+        statusEl.innerHTML = '<div class="alert" role="alert">Please fill out all fields.</div>';
+        return;
+      }
+      // Basic email regex (not exhaustive)
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        statusEl.innerHTML = '<div class="alert" role="alert">Please enter a valid email address.</div>';
+        return;
+      }
+
+      // Simulate submission (in production swap this with fetch to your backend)
+      statusEl.innerHTML = '<div class="alert" role="status">Sending your message…</div>';
+      // Simulated delay
+      setTimeout(() => {
+        statusEl.innerHTML = '<div class="alert" role="status">Thanks, ' + (name.split(' ')[0] || 'there') + '! Your message has been received. We typically respond within 1 business day.</div>';
+        contactForm.reset();
+      }, 900);
+    });
+  }
+
+});<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Syntax Studios — Web Design Reimagined</title>
+  <meta name="description" content="Syntax Studios creates professional, affordable and fast websites for small businesses using AI-powered workflows." />
+  <!-- Optional: To use exact fonts, uncomment and host or add Google Fonts link here -->
+  <!-- <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"> -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header & navigation (shared) -->
+  <header>
+    <div class="container header-inner" role="banner">
+      <a href="index.html" class="brand" aria-label="Syntax Studios home">
+        <div class="logo" aria-hidden="true">SS</div>
+        <div>
+          <h1>Syntax Studios</h1>
+          <div class="small-muted" style="font-weight:600; font-size:.86rem;">AI-powered web design</div>
+        </div>
+      </a>
+
+      <nav class="nav" role="navigation" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="cta-primary">Contact</a>
+      </nav>
+
+      <!-- Mobile hamburger -->
+      <button class="hamburger" aria-label="Open menu" aria-haspopup="true" aria-controls="mobile-nav">&#9776;</button>
+    </div>
+
+    <!-- Mobile nav overlay -->
+    <div id="mobile-nav" class="mobile-nav" role="dialog" aria-modal="true" aria-hidden="true">
+      <button class="mobile-close" aria-label="Close menu" style="background:transparent;border:0;color:white;font-size:1.2rem;align-self:flex-end;">Close ✕</button>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main>
+    <!-- Hero -->
+    <section class="hero container" aria-label="Hero section">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">Modern web design — rethought</div>
+          <h2>Web Design Reimagined. Built with Precision. Powered by AI.</h2>
+          <p>Professional online presence for small businesses, delivered with the speed and efficiency of AI, and the quality of human design expertise.</p>
+          <div class="btns">
+            <a href="services.html" class="btn btn-primary">Explore Our Services</a>
+            <a href="#portfolio-preview" class="btn">See Portfolio</a>
+          </div>
+
+          <!-- Quick trust indicators -->
+          <div style="margin-top:1.25rem; display:flex; gap:1rem; align-items:center;">
+            <div class="placeholder-note">5-page standard site</div>
+            <div class="placeholder-note">Local SEO basics</div>
+            <div class="placeholder-note">Client training included</div>
+          </div>
+        </div>
+
+        <!-- Hero visual placeholder (replace with hero image or animation) -->
+        <aside aria-hidden="true" style="border-radius:12px;background:#fff;padding:1rem;box-shadow:0 8px 22px rgba(10,36,99,0.06);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <!-- NOTE: Replace this block with a hero illustration or screenshot. Use an <img> with alt when available. -->
+          <div style="width:100%;height:260px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#e8f4ff,#f7fbff);font-family:'Poppins',sans-serif;color:var(--deep-blue);font-weight:700;">
+            Hero visual / screenshot placeholder
+          </div>
+          <div style="margin-top:.8rem;color:var(--muted);font-size:.95rem;">Fast turnaround, simple pricing, human review</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Our Process -->
+    <section class="section container" aria-labelledby="process-heading">
+      <h2 id="process-heading">Our Process</h2>
+      <p class="small-muted">A trusted, three-step workflow that blends AI efficiency with human oversight.</p>
+
+      <div class="process" style="margin-top:1rem;">
+        <article class="card" aria-labelledby="step1">
+          <h3 id="step1">1. Consultation &amp; Strategy</h3>
+          <p>We start with a short discovery call to understand your goals, audience, and brand. We deliver a simple site map and visual direction.</p>
+        </article>
+
+        <article class="card" aria-labelledby="step2">
+          <h3 id="step2">2. AI-Powered Development</h3>
+          <p>AI accelerates layout, copy-drafting, and component generation — while designers refine and ensure a polished, accessible experience.</p>
+        </article>
+
+        <article class="card" aria-labelledby="step3">
+          <h3 id="step3">3. Launch &amp; Refine</h3>
+          <p>We deploy the site, configure core SEO, and train you on simple updates. Post-launch feedback tweaks are included to ensure success.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Portfolio preview -->
+    <section id="portfolio-preview" class="section container" aria-labelledby="portfolio-heading">
+      <h2 id="portfolio-heading">Selected Work</h2>
+      <p class="small-muted">A small sample of projects built with speed, design quality and conversion in mind.</p>
+
+      <div class="portfolio-grid" style="margin-top:1rem;">
+        <div class="project">
+          <div class="thumb" role="img" aria-label="Urban Bites Bakery screenshot placeholder">
+            Urban Bites
+          </div>
+          <div class="project-content">
+            <h3 style="margin:0;font-family:'Poppins',sans-serif;font-size:1rem;color:var(--deep-blue)">Urban Bites Bakery</h3>
+            <p>A custom site for a modern bakery, focusing on a clean menu and mouth-watering imagery.</p>
+            <div class="project-actions">
+              <a class="btn" href="portfolio.html#urban-bites">View Project</a>
+              <a class="btn btn-primary" href="https://example.com/urban-bites" target="_blank" rel="noopener noreferrer">Visit Live</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="thumb" role="img" aria-label="Solace Yoga Studio screenshot placeholder">Solace Yoga</div>
+          <div class="project-content">
+            <h3 style="margin:0;font-family:'Poppins',sans-serif;font-size:1rem;color:var(--deep-blue)">Solace Yoga Studio</h3>
+            <p>A serene, intuitive website that allows clients to easily book classes and view schedules.</p>
+            <div class="project-actions">
+              <a class="btn" href="portfolio.html#solace-yoga">View Project</a>
+              <a class="btn btn-primary" href="https://example.com/solace-yoga" target="_blank" rel="noopener noreferrer">Visit Live</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="thumb" role="img" aria-label="Green Thumb Landscaping screenshot placeholder">Green Thumb</div>
+          <div class="project-content">
+            <h3 style="margin:0;font-family:'Poppins',sans-serif;font-size:1rem;color:var(--deep-blue)">Green Thumb Landscaping</h3>
+            <p>A portfolio site designed to showcase work and generate new leads through a clear contact form.</p>
+            <div class="project-actions">
+              <a class="btn" href="portfolio.html#green-thumb">View Project</a>
+              <a class="btn btn-primary" href="https://example.com/green-thumb" target="_blank" rel="noopener noreferrer">Visit Live</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick CTA -->
+    <section class="section container" aria-label="Call to action">
+      <div style="background:var(--white);padding:1.25rem;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:1rem;box-shadow:0 8px 20px rgba(10,36,99,0.04);">
+        <div>
+          <div class="kicker">Launch faster</div>
+          <h3 style="margin:0;font-family:'Poppins',sans-serif;color:var(--deep-blue)">Need a beautiful, reliable website — quickly?</h3>
+          <div class="small-muted" style="margin-top:.4rem;">We build and launch standard 5-page sites with SEO basics included.</div>
+        </div>
+        <div style="display:flex;gap:1rem;">
+          <a href="services.html" class="btn btn-primary">View Packages</a>
+          <a href="contact.html" class="btn">Get a Quote</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (shared) -->
+  <footer>
+    <div class="container footer-inner" role="contentinfo">
+      <div>
+        <strong>Syntax Studios</strong>
+        <div class="small-muted" style="margin-top:.25rem;">Professional, affordable websites for small businesses.</div>
+      </div>
+      <div style="text-align:right;">
+        <p style="margin:0;">Email: <a href="mailto:AetheriaCorp@gmail.com">AetheriaCorp@gmail.com</a></p>
+        <p style="margin:0;">Phone: 0773011403</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Services — Syntax Studios</title>
+  <meta name="description" content="Simple, transparent packages for small businesses. Custom-designed 5-page websites, mobile-first, responsive and SEO-ready." />
+  <!-- Optional fonts: add Google Fonts link if you host fonts -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner" role="banner">
+      <a href="index.html" class="brand" aria-label="Syntax Studios home">
+        <div class="logo" aria-hidden="true">SS</div>
+        <div>
+          <h1>Syntax Studios</h1>
+          <div class="small-muted" style="font-weight:600; font-size:.86rem;">AI-powered web design</div>
+        </div>
+      </a>
+
+      <nav class="nav" role="navigation" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html" aria-current="page">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="cta-primary">Contact</a>
+      </nav>
+
+      <button class="hamburger" aria-label="Open menu">&#9776;</button>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav" role="dialog" aria-modal="true">
+      <button class="mobile-close" aria-label="Close menu">Close ✕</button>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section container" aria-labelledby="services-heading">
+      <h2 id="services-heading">Our Simple, Transparent Packages</h2>
+      <p class="small-muted">Everything focused around a single goal: fast, modern websites that help small businesses get found and convert.</p>
+
+      <!-- The Launchpad Package -->
+      <article class="card" style="margin-top:1rem;">
+        <h3 style="font-family:'Poppins',sans-serif;margin:0 0 .5rem;">The Launchpad Package</h3>
+        <p class="small-muted" style="margin:0 0 1rem;">Designed to get small businesses online quickly with professional polish and local visibility.</p>
+
+        <ul style="margin:0 0 1rem 1.1rem; color:var(--muted);">
+          <li><strong>A custom-designed 5-page website</strong> — Home, About, Services, Portfolio, Contact.</li>
+          <li><strong>Mobile-first, responsive design</strong> — Optimized for phones and tablets.</li>
+          <li><strong>Initial SEO setup for local visibility</strong> — Meta tags, schema basics, and sitemap.</li>
+          <li><strong>Seamless client training</strong> — A short walkthrough plus editable content templates.</li>
+        </ul>
+
+        <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+          <div style="min-width:180px;">
+            <div class="small-muted">Starting at</div>
+            <div style="font-size:1.5rem;font-weight:800;color:var(--deep-blue);">[Price Placeholder]</div>
+            <div class="small-muted" style="font-size:.92rem;">(Contact us for a custom quote)</div>
+          </div>
+
+          <div style="flex:1;">
+            <p class="small-muted" style="margin-top:0;">What's included in delivery:</p>
+            <ol style="margin:0 0 0 1.1rem;color:var(--muted);">
+              <li>Design mockup and 1 round of revisions</li>
+              <li>Responsive HTML/CSS and lightweight JS</li>
+              <li>Basic on-page SEO & analytics setup</li>
+              <li>Deployment assistance & one month of minor post-launch tweaks</li>
+            </ol>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem;">
+          <a href="contact.html" class="btn btn-primary">Request a Quote</a>
+          <a href="portfolio.html" class="btn">See Examples</a>
+        </div>
+      </article>
+
+      <!-- Frequently asked small block -->
+      <div style="margin-top:1.25rem;display:flex;gap:1rem;flex-wrap:wrap;">
+        <div class="card" style="flex:1;min-width:240px;">
+          <h4 style="margin:0 0 .5rem;font-family:'Poppins',sans-serif;">Turnaround</h4>
+          <p class="small-muted">Typical delivery for the Launchpad is 7–14 business days, depending on content readiness.</p>
+        </div>
+
+        <div class="card" style="flex:1;min-width:240px;">
+          <h4 style="margin:0 0 .5rem;font-family:'Poppins',sans-serif;">Support</h4>
+          <p class="small-muted">We provide client training and one month of minor updates post-launch. Longer support plans are available.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Syntax Studios</strong>
+        <div class="small-muted" style="margin-top:.25rem;">Professional, affordable websites for small businesses.</div>
+      </div>
+      <div style="text-align:right;">
+        <p style="margin:0;">Email: <a href="mailto:AetheriaCorp@gmail.com">AetheriaCorp@gmail.com</a></p>
+        <p style="margin:0;">Phone: 0773011403</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Syntax Studios</title>
+  <meta name="description" content="Projects built by Syntax Studios for small businesses." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner" role="banner">
+      <a href="index.html" class="brand" aria-label="Syntax Studios home">
+        <div class="logo" aria-hidden="true">SS</div>
+        <div>
+          <h1>Syntax Studios</h1>
+          <div class="small-muted" style="font-weight:600; font-size:.86rem;">AI-powered web design</div>
+        </div>
+      </a>
+
+      <nav class="nav" role="navigation" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html" aria-current="page">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="cta-primary">Contact</a>
+      </nav>
+
+      <button class="hamburger" aria-label="Open menu">&#9776;</button>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav" role="dialog" aria-modal="true">
+      <button class="mobile-close" aria-label="Close menu">Close ✕</button>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section container" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects Built with Syntax</h2>
+      <p class="small-muted">Select case studies and live sites created to help small businesses grow.</p>
+
+      <div class="portfolio-grid" style="margin-top:1rem;">
+        <!-- Urban Bites Bakery -->
+        <article id="urban-bites" class="project" aria-labelledby="ub-title">
+          <div class="thumb" role="img" aria-label="Urban Bites Bakery placeholder image">Urban Bites Bakery</div>
+          <div class="project-content">
+            <h3 id="ub-title" style="font-family:'Poppins',sans-serif;color:var(--deep-blue)">Urban Bites Bakery</h3>
+            <p>A custom site for a modern bakery, focusing on a clean menu and mouth-watering imagery.</p>
+            <div class="project-actions">
+              <!-- In production, replace href with the real hosted site URL -->
+              <a class="btn" href="https://example.com/urban-bites" target="_blank" rel="noopener noreferrer">Visit Live Site</a>
+              <a class="btn" href="contact.html">Request similar</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Solace Yoga Studio -->
+        <article id="solace-yoga" class="project" aria-labelledby="solace-title">
+          <div class="thumb" role="img" aria-label="Solace Yoga Studio placeholder image">Solace Yoga Studio</div>
+          <div class="project-content">
+            <h3 id="solace-title" style="font-family:'Poppins',sans-serif;color:var(--deep-blue)">Solace Yoga Studio</h3>
+            <p>A serene and intuitive website that allows clients to easily book classes and view schedules.</p>
+            <div class="project-actions">
+              <a class="btn" href="https://example.com/solace-yoga" target="_blank" rel="noopener noreferrer">Visit Live Site</a>
+              <a class="btn" href="contact.html">Request similar</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Green Thumb Landscaping -->
+        <article id="green-thumb" class="project" aria-labelledby="green-title">
+          <div class="thumb" role="img" aria-label="Green Thumb Landscaping placeholder image">Green Thumb Landscaping</div>
+          <div class="project-content">
+            <h3 id="green-title" style="font-family:'Poppins',sans-serif;color:var(--deep-blue)">Green Thumb Landscaping</h3>
+            <p>A robust portfolio site designed to showcase a landscaping company's work and generate new leads through a clear contact form.</p>
+            <div class="project-actions">
+              <a class="btn" href="https://example.com/green-thumb" target="_blank" rel="noopener noreferrer">Visit Live Site</a>
+              <a class="btn" href="contact.html">Request similar</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Syntax Studios</strong>
+        <div class="small-muted" style="margin-top:.25rem;">Professional, affordable websites for small businesses.</div>
+      </div>
+      <div style="text-align:right;">
+        <p style="margin:0;">Email: <a href="mailto:AetheriaCorp@gmail.com">AetheriaCorp@gmail.com</a></p>
+        <p style="margin:0;">Phone: 0773011403</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About Us — Syntax Studios</title>
+  <meta name="description" content="Syntax Studios — mission, team and philosophy. Built for small business, powered by innovation." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner" role="banner">
+      <a href="index.html" class="brand" aria-label="Syntax Studios home">
+        <div class="logo" aria-hidden="true">SS</div>
+        <div>
+          <h1>Syntax Studios</h1>
+          <div class="small-muted" style="font-weight:600; font-size:.86rem;">AI-powered web design</div>
+        </div>
+      </a>
+
+      <nav class="nav" role="navigation" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="contact.html" class="cta-primary">Contact</a>
+      </nav>
+
+      <button class="hamburger" aria-label="Open menu">&#9776;</button>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav" role="dialog" aria-modal="true">
+      <button class="mobile-close" aria-label="Close menu">Close ✕</button>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section container" aria-labelledby="about-heading">
+      <h2 id="about-heading">Built for Small Business. Powered by Innovation.</h2>
+
+      <p class="small-muted">Syntax Studios was founded to bridge the gap between high-quality web design and affordability. We believe small businesses deserve the same polished online presence that enterprises enjoy — without the enterprise price tag. By integrating AI into our workflow, we speed up repetitive tasks while keeping humans in the loop for design decisions, content strategy, and accessibility.</p>
+
+      <div style="display:grid;grid-template-columns: 360px 1fr; gap:1.25rem; margin-top:1rem;">
+        <!-- Placeholder for founder photo -->
+        <aside style="background:var(--white);border-radius:12px;padding:1rem;box-shadow:0 8px 20px rgba(10,36,99,0.05);">
+          <!-- Replace with actual <img src="..." alt="Founder Name"> -->
+          <div style="width:100%;height:260px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#eef6ff,#fff);font-family:'Poppins',sans-serif;color:var(--deep-blue);font-weight:700;">
+            Founder Photo Placeholder
+          </div>
+        </aside>
+
+        <div style="display:flex;flex-direction:column;gap:.75rem;">
+          <h3 style="margin:0;font-family:'Poppins',sans-serif;color:var(--deep-blue)">Hi, I'm [Founder Name]</h3>
+          <p class="small-muted">I founded Syntax Studios with a straightforward mission: help small business owners get a professional website that works — fast. My background is in UX design and front-end engineering, and I’ve delivered websites across retail, hospitality, health & wellness, and services. I believe great design scales when combined with smart automation, clear processes, and a strong focus on results.</p>
+
+          <p class="small-muted">When we build for you, we focus on clear messaging, accessible interactions, and measurable outcomes (visitors -> leads). We train you to update your content easily and offer optional ongoing support for larger needs.</p>
+
+          <div style="margin-top:auto;">
+            <a class="btn btn-primary" href="contact.html">Schedule a Consultation</a>
+            <a class="btn" href="portfolio.html">See Our Work</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Syntax Studios</strong>
+        <div class="small-muted" style="margin-top:.25rem;">Professional, affordable websites for small businesses.</div>
+      </div>
+      <div style="text-align:right;">
+        <p style="margin:0;">Email: <a href="mailto:AetheriaCorp@gmail.com">AetheriaCorp@gmail.com</a></p>
+        <p style="margin:0;">Phone: 0773011403</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Syntax Studios</title>
+  <meta name="description" content="Contact Syntax Studios. Ready to build your digital presence?" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner" role="banner">
+      <a href="index.html" class="brand" aria-label="Syntax Studios home">
+        <div class="logo" aria-hidden="true">SS</div>
+        <div>
+          <h1>Syntax Studios</h1>
+          <div class="small-muted" style="font-weight:600; font-size:.86rem;">AI-powered web design</div>
+        </div>
+      </a>
+
+      <nav class="nav" role="navigation" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="cta-primary" aria-current="page">Contact</a>
+      </nav>
+
+      <button class="hamburger" aria-label="Open menu">&#9776;</button>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav" role="dialog" aria-modal="true">
+      <button class="mobile-close" aria-label="Close menu">Close ✕</button>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section container" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Ready to Build Your Digital Presence?</h2>
+      <p class="small-muted">Tell us about your project, and we'll get back to you to schedule a short consultation.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:1rem;margin-top:1rem;">
+        <!-- Contact form -->
+        <div>
+          <form id="contact-form" class="form" aria-label="Contact form">
+            <div id="contact-status" style="margin-bottom:1rem;"></div>
+
+            <label for="name">Name</label>
+            <input id="name" class="input" name="name" type="text" placeholder="Your full name" required>
+
+            <label for="email" style="margin-top:.75rem;">Email</label>
+            <input id="email" class="input" name="email" type="email" placeholder="you@example.com" required>
+
+            <label for="message" style="margin-top:.75rem;">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your business and goals..." required></textarea>
+
+            <div style="margin-top:0.75rem;display:flex;gap:0.75rem;align-items:center;">
+              <button type="submit" class="btn btn-primary">Send Message</button>
+              <button type="reset" class="btn" style="background:white">Reset</button>
+            </div>
+
+            <p class="small-muted" style="margin-top:.6rem;">By sending, you agree that we may contact you about your request.</p>
+          </form>
+        </div>
+
+        <!-- Contact details & availability -->
+        <aside style="display:flex;flex-direction:column;gap:.75rem;">
+          <div class="card">
+            <h4 style="margin:0 0 .5rem;font-family:'Poppins',sans-serif;color:var(--deep-blue)">Contact Details</h4>
+            <p style="margin:0;"><strong>Email:</strong> <a href="mailto:AetheriaCorp@gmail.com">AetheriaCorp@gmail.com</a></p>
+            <p style="margin:0;"><strong>Phone:</strong> 0773011403</p>
+          </div>
+
+          <div class="card">
+            <h4 style="margin:0 0 .5rem;font-family:'Poppins',sans-serif;color:var(--deep-blue)">Availability</h4>
+            <p class="small-muted" style="margin:0;">We offer consultations Monday–Friday. After you submit, expect a reply within 1 business day to schedule a call.</p>
+          </div>
+
+          <div class="card">
+            <h4 style="margin:0 0 .5rem;font-family:'Poppins',sans-serif;color:var(--deep-blue)">What we'll ask</h4>
+            <ul style="margin:0 0 0 1.1rem;color:var(--muted);">
+              <li>Your business goals & target audience</li>
+              <li>Content readiness (do you have text & images?)</li>
+              <li>Preferred timeline and budget</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Syntax Studios</strong>
+        <div class="small-muted" style="margin-top:.25rem;">Professional, affordable websites for small businesses.</div>
+      </div>
+      <div style="text-align:right;">
+        <p style="margin:0;">Email: <a href="mailto:AetheriaCorp@gmail.com">AetheriaCorp@gmail.com</a></p>
+        <p style="margin:0;">Phone: 0773011403</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
